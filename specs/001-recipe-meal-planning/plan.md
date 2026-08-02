@@ -1,123 +1,79 @@
-# Implementation Plan: [FEATURE]
+# План реализации: база рецептов и планирование питания
 
-**Branch**: `[###-feature-name]` | **Date**: [DATE] | **Spec**: [link]
+**Ветка**: `001-recipe-meal-planning` | **Дата**: 2026-08-02 | **Спецификация**:
+[spec.md](spec.md)
 
-**Input**: Feature specification from `/specs/[###-feature-name]/spec.md`
+## Краткое описание
 
-**Язык и порядок работы**: Документация и комментарии ведутся на русском языке.
-Сначала обновите документацию, затем переходите к коду. Тесты включайте только при
-явном поручении разработчика. Неясности и варианты решений с плюсами и минусами
-фиксируйте для согласования с разработчиком.
+Локальное однопользовательское веб-приложение для ведения продуктов, рецептов,
+приготовлений и дневного меню. Оно рассчитывает настраиваемые нутриенты, сохраняет
+исторические снимки и работает без внешних сервисов.
 
-**Note**: This template is filled in by the `/speckit-plan` command; its definition describes the execution workflow.
+## Технический контекст
 
-## Summary
+**Язык/версия**: Python 3.12+.
 
-[Extract from feature spec: primary requirement + technical approach from research]
+**Основные зависимости**: Flask 3.1.x; стандартный модуль `sqlite3`.
 
-## Technical Context
+**Хранение**: SQLite-файл в каталоге экземпляра приложения; локальные резервные копии.
 
-<!--
-  ACTION REQUIRED: Replace the content in this section with the technical details
-  for the project. The structure here is presented in advisory capacity to guide
-  the iteration process.
--->
+**Проверки**: Автоматические тесты не планируются и не запускаются без явного поручения
+разработчика. До такого поручения выполняется только ручная проверка из quickstart.md.
 
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]
+**Целевая платформа**: Локальный браузер на компьютере пользователя; сервер слушает
+только `localhost` и не требует сети.
 
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]
+**Тип проекта**: Однопроцессное локальное веб-приложение с HTML-интерфейсом.
 
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]
+**Цели производительности**: Отображение и перерасчёт дневного меню с 50 записями — не
+дольше 1 секунды на обычном персональном компьютере.
 
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]
+**Ограничения**: Один пользователь, SQLite, отсутствие облачной синхронизации и сетевых
+запросов. Исторические снимки неизменяемы до явного ручного пересчёта.
 
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
+**Масштаб**: Персональная база до 10 000 продуктов, 2 000 рецептов и 10 лет дневника.
 
-**Project Type**: [e.g., library/cli/web-service/mobile-app/compiler/desktop-app or NEEDS CLARIFICATION]
+## Проверка конституции
 
-**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]
+*Контроль до исследования и повторно после проектирования: пройден.*
 
-**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]
+- [x] Документация и комментарии проекта ведутся на русском языке.
+- [x] Спецификация, исследование, модель данных, контракты и quickstart подготовлены
+  до задач на код.
+- [x] Тестовые задачи и требования TDD не включены.
+- [x] Выбор стека согласован разработчиком: Python + Flask + SQLite.
+- [x] Неясность об остатках приготовления разрешена: в MVP их контролирует пользователь.
 
-**Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
-
-## Constitution Check
-
-*GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
-
-[Gates determined based on constitution file]
-
-- [ ] Все создаваемые документы и комментарии на русском языке.
-- [ ] Документация подготовлена до задач на реализацию кода.
-- [ ] Тестовые задачи отсутствуют, если разработчик явно не запросил их.
-- [ ] Неясности и альтернативы с плюсами и минусами представлены разработчику.
-
-## Project Structure
-
-### Documentation (this feature)
+## Структура проекта
 
 ```text
-specs/[###-feature]/
-├── plan.md              # This file (/speckit-plan command output)
-├── research.md          # Phase 0 output (/speckit-plan command)
-├── data-model.md        # Phase 1 output (/speckit-plan command)
-├── quickstart.md        # Phase 1 output (/speckit-plan command)
-├── contracts/           # Phase 1 output (/speckit-plan command)
-└── tasks.md             # Phase 2 output (/speckit-tasks command - NOT created by /speckit-plan)
-```
-
-### Source Code (repository root)
-<!--
-  ACTION REQUIRED: Replace the placeholder tree below with the concrete layout
-  for this feature. Delete unused options and expand the chosen structure with
-  real paths (e.g., apps/admin, packages/something). The delivered plan must
-  not include Option labels.
--->
-
-```text
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
 src/
-├── models/
-├── services/
-├── cli/
-└── lib/
-
-tests/
-├── contract/
-├── integration/
-└── unit/
-
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
-backend/
-├── src/
-│   ├── models/
-│   ├── services/
-│   └── api/
-└── tests/
-
-frontend/
-├── src/
-│   ├── components/
-│   ├── pages/
-│   └── services/
-└── tests/
-
-# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
-api/
-└── [same as backend above]
-
-ios/ or android/
-└── [platform-specific structure: feature modules, UI flows, platform tests]
+└── pp_recipes/
+    ├── __init__.py              # Создание Flask-приложения
+    ├── web.py                   # Маршруты и обработчики HTML-форм
+    ├── db.py                    # Подключение, транзакции и миграции SQLite
+    ├── nutrition.py             # Пропорциональные расчёты и сравнение значений
+    ├── repositories/            # Чтение и запись сущностей
+    ├── services/                # Рецепты, приготовления, дневник и резервные копии
+    ├── templates/               # Русскоязычные HTML-шаблоны
+    └── static/                  # Стили и клиентское поведение
+instance/
+└── pp_recipes.sqlite3           # Локальная БД, не добавляется в Git
+backups/                         # Локальные резервные копии, не добавляются в Git
+specs/001-recipe-meal-planning/
+├── spec.md
+├── plan.md
+├── research.md
+├── data-model.md
+├── quickstart.md
+└── contracts/
+    └── ui-contract.md
 ```
 
-**Structure Decision**: [Document the selected structure and reference the real
-directories captured above]
+**Решение о структуре**: Один пакет Flask отделяет HTML-маршруты от расчётов,
+доступа к данным и предметных операций. Это сохраняет приложение простым, не требует
+внешнего API и делает снимки истории единообразными.
 
-## Complexity Tracking
+## Отслеживание сложности
 
-> **Fill ONLY if Constitution Check has violations that must be justified**
-
-| Violation | Why Needed | Simpler Alternative Rejected Because |
-|-----------|------------|-------------------------------------|
-| [e.g., 4th project] | [current need] | [why 3 projects insufficient] |
-| [e.g., Repository pattern] | [specific problem] | [why direct DB access insufficient] |
+Нарушений конституции и неоправданной сложности нет.
