@@ -4,6 +4,11 @@
 
 **Input**: Feature specification from `/specs/[###-feature-name]/spec.md`
 
+**Язык и порядок работы**: Документация и комментарии ведутся на русском языке.
+Сначала обновите документацию, затем переходите к коду. Тесты включайте только при
+явном поручении разработчика. Неясности и варианты решений с плюсами и минусами
+фиксируйте для согласования с разработчиком.
+
 **Note**: This template is filled in by the `/speckit-plan` command; its definition describes the execution workflow.
 
 ## Summary
@@ -41,6 +46,11 @@
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
 [Gates determined based on constitution file]
+
+- [ ] Все создаваемые документы и комментарии на русском языке.
+- [ ] Документация подготовлена до задач на реализацию кода.
+- [ ] Тестовые задачи отсутствуют, если разработчик явно не запросил их.
+- [ ] Неясности и альтернативы с плюсами и минусами представлены разработчику.
 
 ## Project Structure
 

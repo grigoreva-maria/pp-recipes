@@ -11,6 +11,11 @@ description: "Task list template for feature implementation"
 
 **Tests**: The examples below include test tasks. Tests are OPTIONAL - only include them if explicitly requested in the feature specification.
 
+**Язык и порядок**: Описания задач и комментарии пишутся на русском языке. Задачи на
+документацию выполняются до связанных задач на код. Тестовые задачи добавляются только
+по явному поручению разработчика. При неясностях или наличии вариантов сначала добавьте
+задачу на согласование с разработчиком с плюсами и минусами вариантов.
+
 **Organization**: Tasks are grouped by user story to enable independent implementation and testing of each story.
 
 ## Format: `[ID] [P?] [Story] Description`
@@ -49,9 +54,11 @@ description: "Task list template for feature implementation"
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Create project structure per implementation plan
-- [ ] T002 Initialize [language] project with [framework] dependencies
-- [ ] T003 [P] Configure linting and formatting tools
+- [ ] T001 Подготовить документацию по структуре проекта согласно плану
+- [ ] T002 Согласовать с разработчиком неясности и варианты с плюсами и минусами
+- [ ] T003 Создать структуру проекта согласно плану реализации
+- [ ] T004 Инициализировать проект на [языке] с зависимостями [фреймворка]
+- [ ] T005 [P] Настроить линтинг и форматирование
 
 ---
 
@@ -179,7 +186,8 @@ Examples of foundational tasks (adjust based on your project):
 
 ### Within Each User Story
 
-- Tests (if included) MUST be written and FAIL before implementation
+- Документация и согласования перед задачами на код
+- Тесты включаются и выполняются только при явном поручении разработчика
 - Models before services
 - Services before endpoints
 - Core implementation before integration
@@ -246,7 +254,7 @@ With multiple developers:
 - [P] tasks = different files, no dependencies
 - [Story] label maps task to specific user story for traceability
 - Each user story should be independently completable and testable
-- Verify tests fail before implementing
+- При явном поручении разработчика выполнить предусмотренные тестовые задачи
 - Commit after each task or logical group
 - Stop at any checkpoint to validate story independently
 - Avoid: vague tasks, same file conflicts, cross-story dependencies that break independence

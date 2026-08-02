@@ -1,50 +1,77 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Отчёт о синхронизации
+- Изменение версии: шаблон → 1.0.0
+- Изменённые принципы: нет (первичное заполнение шаблона)
+- Добавленные разделы: «Дополнительные ограничения», «Рабочий процесс»
+- Удалённые разделы: нет
+- Синхронизированные шаблоны:
+  ✅ .specify/templates/plan-template.md
+  ✅ .specify/templates/spec-template.md
+  ✅ .specify/templates/tasks-template.md
+- TODO: нет
+-->
+# Конституция pp-recipes
 
-## Core Principles
+## Основные принципы
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Русский язык документации и комментариев
+Вся создаваемая и изменяемая проектная документация, включая спецификации, планы,
+задачи, руководства и комментарии в исходном коде, ДОЛЖНА быть написана на русском
+языке. Имена программных сущностей, ключевые слова языков программирования и внешние
+технические идентификаторы не переводятся. Это делает рабочие материалы доступными
+основной команде и исключает двусмысленные переводы.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Сначала документация
+Перед изменением исходного кода ДОЛЖНЫ быть подготовлены или актуализированы
+документы, описывающие цель, требования и решение в объёме, соответствующем изменению.
+Задачи на документацию ДОЛЖНЫ предшествовать связанным задачам на код. Исключение
+возможно только при явном согласовании с разработчиком.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Тесты только по явной команде разработчика
+Тесты ДОЛЖНЫ создаваться, изменяться или запускаться только когда разработчик явно
+поручил это в запросе, спецификации или задаче. Самостоятельно добавлять тестовые
+задачи, применять TDD или требовать прохождения тестов как условие реализации НЕЛЬЗЯ.
+Это сохраняет управление объёмом тестирования за разработчиком.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Неясности и альтернативы согласуются с разработчиком
+При расхождении артефактов, неоднозначном требовании или недостатке данных работа,
+которую нельзя безопасно продолжить по контексту, ДОЛЖНА быть приостановлена для
+консультации с разработчиком. Если существуют реалистичные варианты решения, документ
+ДОЛЖЕН перечислять их плюсы и минусы и запрашивать выбор разработчика до реализации.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Проверяемые решения и трассируемость
+Каждое техническое решение ДОЛЖНО быть отражено в документации до его реализации и
+связано с требованием или согласованным выбором. План и список задач ДОЛЖНЫ позволять
+проверить соблюдение первых четырёх принципов. Это делает изменения понятными и
+воспроизводимыми.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Дополнительные ограничения
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+- Создаваемые артефакты Spec Kit ведутся на русском языке.
+- Комментарии объясняют причины и ограничения решения, а не повторяют код.
+- В документации не допускаются непомеченные предположения: их фиксируют как
+  предположения либо выносят на согласование с разработчиком.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Рабочий процесс
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+1. Уточнить требования и зафиксировать неясности; при наличии вариантов привести
+   плюсы и минусы и получить решение разработчика.
+2. Создать или обновить русскоязычные спецификацию, план и задачи; документация идёт
+   раньше кода.
+3. Создавать, изменять и запускать тесты только при явном поручении разработчика.
+4. Реализовать согласованное решение и поддерживать документацию и комментарии на
+   русском языке.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+Эта конституция имеет приоритет над шаблонами и обычными практиками проекта. Любая
+проверка спецификации, плана, задач и реализации ДОЛЖНА оценивать соблюдение её
+принципов. Изменение конституции требует документированного предложения, согласования
+разработчиком и синхронизации затронутых шаблонов.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+Версия изменяется по SemVer: MAJOR — несовместимое удаление или переопределение
+принципа, MINOR — новый принцип или существенное расширение, PATCH — уточнение без
+изменения смысла. Плановые и итоговые проверки ДОЛЖНЫ фиксировать нарушения и не
+заменять согласование разработчика неявными допущениями.
+
+**Версия**: 1.0.0 | **Ратифицирована**: 2026-08-02 | **Последнее изменение**: 2026-08-02
